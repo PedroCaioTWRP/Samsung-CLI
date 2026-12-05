@@ -30,7 +30,7 @@ def adb(args):
 
 
 def main():
-    console.print("\n[bold color(208)]▌ Samsung Bootloader Status[/]\n")
+    console.print("\n[bold #00E5FF]▌ Samsung Bootloader Status[/]\n")
     state = adb(["get-state"])
     if state is None or state.stdout.strip() != "device":
         console.print("[bold red]✗ No authorized ADB device detected.[/]")
@@ -38,7 +38,7 @@ def main():
         return
 
     table = Table(title="Read-only Device Diagnostics")
-    table.add_column("Property", style="bold color(208)")
+    table.add_column("Property", style="bold #00E5FF")
     table.add_column("Value")
     values = {}
     for label, prop in PROPERTIES.items():

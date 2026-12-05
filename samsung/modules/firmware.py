@@ -41,7 +41,7 @@ def inspect_file(path):
         return
 
     table = Table(title="Samsung Firmware Package")
-    table.add_column("Property", style="bold color(208)")
+    table.add_column("Property", style="bold #00E5FF")
     table.add_column("Value")
     table.add_row("Filename", file_path.name)
     table.add_row("Size", f"{file_path.stat().st_size / (1024 ** 2):.2f} MB")
@@ -54,7 +54,7 @@ def inspect_file(path):
         console.print("\n[yellow]Archive format not recognized or contents unavailable.[/]")
         return
 
-    console.print(f"\n[bold color(208)]Archive entries: {len(entries)}[/]")
+    console.print(f"\n[bold #00E5FF]Archive entries: {len(entries)}[/]")
     for name, size in entries[:25]:
         console.print(f"  • {name}  [dim]({size:,} bytes)[/]")
     if len(entries) > 25:
@@ -65,13 +65,13 @@ def inspect_file(path):
 
 
 def main():
-    console.print("\n[bold color(208)]▌ Samsung Firmware Inspector[/]\n")
+    console.print("\n[bold #00E5FF]▌ Samsung Firmware Inspector[/]\n")
     while True:
         console.print("  1  Inspect firmware package")
         console.print("  2  Identify firmware filename")
         console.print("  q  Back to Operations\n")
         try:
-            choice = console.input("[bold color(208)]Choice › [/]").strip().lower()
+            choice = console.input("[bold #00E5FF]Choice › [/]").strip().lower()
         except (KeyboardInterrupt, EOFError):
             return
 

@@ -30,7 +30,7 @@ def is_unsafe_path(name):
 
 
 def main():
-    console.print("\n[bold color(208)]▌ Firmware Content Extractor[/]\n")
+    console.print("\n[bold #00E5FF]▌ Firmware Content Extractor[/]\n")
     console.print(
         "[dim]Safe archive inventory. Files are listed, not extracted or executed.[/]\n"
     )

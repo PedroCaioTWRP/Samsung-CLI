@@ -7,7 +7,7 @@ ACCOUNT_URL = "https://account.samsung.com/"
 
 
 def main():
-    console.print("\n[bold color(208)]▌ Samsung Unlock Permission[/]\n")
+    console.print("\n[bold #00E5FF]▌ Samsung Unlock Permission[/]\n")
     console.print(
         Panel(
             "Samsung does not provide a universal public consumer API equivalent "
@@ -15,7 +15,7 @@ def main():
             "This option explains availability only. It does not submit an unlock "
             "request, change account permissions, or collect Samsung credentials.",
             title="Availability information",
-            border_style="color(208)",
+            border_style="#00E5FF",
         )
     )
     console.print("\n[bold]Official pages[/]")

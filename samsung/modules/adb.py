@@ -26,7 +26,7 @@ def connected():
 
 def show_table(title, data):
     table = Table(title=title)
-    table.add_column("Property", style="bold color(208)")
+    table.add_column("Property", style="bold #00E5FF")
     table.add_column("Value")
 
     for key, value in data.items():
@@ -140,7 +140,7 @@ def main():
     }
 
     while True:
-        console.print("\n[bold color(208)]▌ Samsung Device Assistant[/]\n")
+        console.print("\n[bold #00E5FF]▌ Samsung Device Assistant[/]\n")
 
         for key, (name, _) in actions.items():
             console.print(f"  {key}  {name}")
@@ -148,7 +148,7 @@ def main():
         console.print("  q  Back to Operations\n")
 
         choice = console.input(
-            "[bold color(208)]Choice › [/]"
+            "[bold #00E5FF]Choice › [/]"
         ).strip().lower()
 
         if choice in ("q", "quit", "exit"):

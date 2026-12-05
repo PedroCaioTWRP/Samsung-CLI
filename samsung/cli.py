@@ -9,7 +9,7 @@ VERSION = "1.0.0"
 AUTHOR = "PedroCaioTWRP"
 
 console = Console()
-ORANGE = "bold color(208)"
+ORANGE = "bold #00E5FF"
 RED = "bold red"
 
 TOOLS = {
@@ -66,7 +66,7 @@ def main():
 
         if choice in ("q", "quit", "exit"):
             console.print(
-                "\n[bold color(208)]SamsungTool closed.[/]"
+                "\n[bold #00E5FF]SamsungTool closed.[/]"
             )
             break
 
