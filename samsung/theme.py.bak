@@ -1,0 +1,49 @@
+import time
+from rich.text import Text
+from rich.live import Live
+
+COLORS = [
+    (27, 39, 78),
+    (38, 59, 112),
+    (52, 51, 79),
+    (68, 48, 39),
+]
+
+def smoothstep(x):
+    return x * x * (3 - 2 * x)
+
+def gradient(text, phase=0):
+    result = Text()
+    length = max(len(text), 1)
+    total = len(COLORS)
+
+    for i, char in enumerate(text):
+        position = ((i / length - phase) % 1) * total
+        index = int(position)
+        fraction = smoothstep(position - index)
+
+        start = COLORS[index]
+        end = COLORS[(index + 1) % total]
+
+        rgb = tuple(
+            round(a + (b - a) * fraction)
+            for a, b in zip(start, end)
+        )
+
+        color = "#{:02X}{:02X}{:02X}".format(*rgb)
+        result.append(char, style=f"bold {color}")
+
+    return result
+
+def animate_text(console, text):
+    start = time.monotonic()
+
+    try:
+        with Live(console=console, refresh_per_second=30) as live:
+            while True:
+                elapsed = time.monotonic() - start
+                phase = elapsed * 0.085
+                live.update(gradient(text, phase))
+                time.sleep(1 / 30)
+    except KeyboardInterrupt:
+        pass
