@@ -96,3 +96,16 @@ Complete project documentation:
 | [Contributing](docs/CONTRIBUTING.md) | Contribution guidelines |
 | [Changelog](docs/CHANGELOG.md) | Version history |
 
+
+## Documentation
+
+Complete project documentation:
+
+| Document | Description |
+|---|---|
+| [Installation](docs/INSTALLATION.md) | Installation instructions |
+| [Usage](docs/USAGE.md) | How to use Samsung-CLI |
+| [Features](docs/FEATURES.md) | Module descriptions |
+| [FAQ](docs/FAQ.md) | Frequently asked questions |
+| [Contributing](docs/CONTRIBUTING.md) | Contribution guidelines |
+| [Changelog](docs/CHANGELOG.md) | Version history |
