@@ -4,6 +4,7 @@ import sys
 
 from rich.console import Console
 from samsung import deps
+from samsung.theme import animate_text
 
 VERSION = "1.0.0"
 AUTHOR = "PedroCaioTWRP"
@@ -18,13 +19,16 @@ TOOLS = {
     "3": ("Samsung Assistant", "samsung.modules.adb"),
     "4": ("Firmware Content Extractor", "samsung.modules.diagnostics"),
     "5": ("Apply Unlock Permission", "samsung.modules.account"),
+    "6": ("Samsung Device Detector", "samsung.modules.device_info"),
+    "7": ("Bootloader Manager", "samsung.modules.bootloader"),
 }
 
 
 def print_header():
     console.print()
-    console.print(f"[{ORANGE}]SamsungTool[/]  [dim]v{VERSION}[/]")
-    console.print(f"  [dim]{AUTHOR}[/]\n")
+    animate_text(console, "SamsungTool", duration=2.0)
+    console.print(f"  [dim]v{VERSION}[/]")
+    console.print(f"  [dim]{AUTHOR}[/]\\n")
 
 
 def print_menu():
