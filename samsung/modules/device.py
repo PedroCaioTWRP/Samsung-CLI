@@ -4,68 +4,55 @@ from rich.table import Table
 
 console = Console()
 
+PROPERTIES = {
+    "Manufacturer": "ro.product.manufacturer",
+    "Brand": "ro.product.brand",
+    "Model": "ro.product.model",
+    "Device": "ro.product.device",
+    "Android Version": "ro.build.version.release",
+    "Build ID": "ro.build.id",
+    "Security Patch": "ro.build.version.security_patch",
+    "Hardware": "ro.hardware",
+    "Bootloader": "ro.bootloader",
+    "Verified Boot": "ro.boot.verifiedbootstate",
+    "Bootloader Locked": "ro.boot.flash.locked",
+    "First API Level": "ro.product.first_api_level",
+}
 
-def adb_property(prop):
+
+def adb_command(args):
     try:
-        result = subprocess.run(
-            ["adb", "shell", "getprop", prop],
+        return subprocess.run(
+            ["adb"] + args,
             capture_output=True,
             text=True,
-            timeout=10
+            timeout=15
         )
-        return result.stdout.strip() or "Unavailable"
-    except (subprocess.TimeoutExpired, FileNotFoundError):
-        return "Unavailable"
-
-
-def get_device_info():
-    properties = {
-        "Manufacturer": "ro.product.manufacturer",
-        "Brand": "ro.product.brand",
-        "Model": "ro.product.model",
-        "Device": "ro.product.device",
-        "Android Version": "ro.build.version.release",
-        "Build ID": "ro.build.id",
-        "Security Patch": "ro.build.version.security_patch",
-        "Hardware": "ro.hardware",
-        "Bootloader": "ro.bootloader",
-        "Verified Boot": "ro.boot.verifiedbootstate",
-        "Bootloader Locked": "ro.boot.flash.locked",
-        "First API Level": "ro.product.first_api_level",
-    }
-
-    return {
-        name: adb_property(prop)
-        for name, prop in properties.items()
-    }
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
 
 
 def main():
-    console.print()
-    console.print("[bold color(208)]▌ Samsung Device Information[/]\n")
+    console.print("\n[bold color(208)]▌ Samsung Device Information[/]\n")
 
-    state = subprocess.run(
-        ["adb", "get-state"],
-        capture_output=True,
-        text=True
-    )
+    state = adb_command(["get-state"])
 
-    if state.returncode != 0:
+    if state is None or state.returncode != 0:
         console.print("[bold red]✗ No authorized ADB device detected.[/]")
-        console.print("\nConnect the phone and authorize USB debugging.")
+        console.print("\nConnect the device and authorize USB debugging.")
         return
-
-    info = get_device_info()
 
     table = Table(title="Samsung Device Diagnostics")
     table.add_column("Property", style="bold color(208)")
     table.add_column("Value", style="white")
 
-    for name, value in info.items():
-        table.add_row(name, value)
+    for name, prop in PROPERTIES.items():
+        result = adb_command(["shell", "getprop", prop])
+        value = result.stdout.strip() if result and result.returncode == 0 else ""
+        table.add_row(name, value or "Unavailable")
 
     console.print(table)
-    console.print("\n[dim]Read-only diagnostics. No device modifications.[/]")
+    console.print("\n[dim]Read-only diagnostics.[/]")
 
 
 if __name__ == "__main__":

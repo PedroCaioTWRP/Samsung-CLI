@@ -1,66 +1,95 @@
 import subprocess
 import sys
+
 from rich.console import Console
+
 from samsung import deps
 
 VERSION = "1.0.0"
+AUTHOR = "PedroCaioTWRP"
+
 console = Console()
 
 ORANGE = "bold color(208)"
 WHITE = "bold white"
-DIM = "dim"
 RED = "bold red"
 
 TOOLS = {
-    "1": ("Samsung Bootloader Information", "samsung.modules.device"),
-    "2": ("Samsung Firmware Information", "samsung.modules.firmware"),
-    "3": ("Samsung Device Assistant", "samsung.modules.adb"),
+    "1": ("Unlock Bootloader", "samsung.modules.device"),
+    "2": ("Flash Samsung Firmware", "samsung.modules.firmware"),
+    "3": ("Samsung Assistant", "samsung.modules.adb"),
     "4": ("Firmware Content Extractor", "samsung.modules.diagnostics"),
-    "5": ("Samsung Account Information", "samsung.modules.account"),
+    "5": ("Apply Unlock Permission", "samsung.modules.account"),
 }
+
 
 def print_header():
     console.print()
     console.print(
-        f"[{ORANGE}]▌[/] [{WHITE}]Samsung[/][{ORANGE}]Tool[/]  [{DIM}]v{VERSION}[/]"
+        f"[{ORANGE}]SamsungTool[/]  [dim]v{VERSION}[/]"
     )
-    console.print("  [dim]PedroCaioTWRP[/]\n")
+    console.print(f"  [dim]{AUTHOR}[/]\n")
+
 
 def print_menu():
-    console.print(f"[{ORANGE}]▌[/] [{WHITE}]Operations[/]\n")
-    for key, (desc, _) in TOOLS.items():
-        console.print(f"  [{ORANGE}]{key}[/]  {desc}")
+    console.print(f"[{ORANGE}]▌[/] Operations\n")
+
+    for number, (name, _) in TOOLS.items():
+        console.print(f"  [{ORANGE}]{number}[/]  {name}")
+
     console.print(f"\n  [{ORANGE}]q[/]  Quit\n")
 
-def get_choice():
-    if len(sys.argv) > 1:
-        return sys.argv[1].lower()
+
+def run_module(module):
     try:
-        return console.input(
-            f"[{ORANGE}]▌[/] [{WHITE}]Choice[/] [{DIM}]›[/] "
-        ).strip().lower()
-    except (KeyboardInterrupt, EOFError):
-        console.print(f"\n[{ORANGE}]Cancelled[/]")
-        sys.exit(0)
+        subprocess.run(
+            [sys.executable, "-m", module],
+            check=False
+        )
+    except KeyboardInterrupt:
+        console.print("\n[yellow]Operation interrupted.[/]")
+
 
 def main():
     if deps.ensure_deps() is False:
-        sys.exit(1)
+        return
 
     print_header()
-    print_menu()
-    choice = get_choice()
 
-    if choice in ("q", "quit", "exit"):
-        sys.exit(0)
+    while True:
+        print_menu()
 
-    if choice not in TOOLS:
-        console.print(f"[{RED}]✗[/] Invalid choice: {choice}")
-        sys.exit(1)
+        try:
+            choice = console.input(
+                f"[{ORANGE}]▌[/] Choice › "
+            ).strip().lower()
+        except (KeyboardInterrupt, EOFError):
+            choice = "q"
 
-    desc, module = TOOLS[choice]
-    console.print(f"\n[{ORANGE}]▌[/] {desc}\n")
-    subprocess.run([sys.executable, "-m", module])
+        if choice in ("q", "quit", "exit"):
+            console.print("\n[bold color(208)]SamsungTool closed.[/]")
+            break
+
+        if choice not in TOOLS:
+            console.print(f"\n[{RED}]✗ Invalid choice.[/]")
+            continue
+
+        name, module = TOOLS[choice]
+
+        console.print(f"\n[{ORANGE}]▌[/] {name}\n")
+
+        run_module(module)
+
+        try:
+            console.input(
+                "\n[dim]Press Enter to return to Operations...[/]"
+            )
+        except (KeyboardInterrupt, EOFError):
+            console.print()
+            break
+
+        console.print()
+
 
 if __name__ == "__main__":
     main()
