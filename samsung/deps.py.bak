@@ -1,0 +1,7 @@
+import importlib.util
+
+def check():
+    packages = ["platform", "subprocess"]
+    for package in packages:
+        available = importlib.util.find_spec(package) is not None
+        print(f"{package}: {'OK' if available else 'Ausente'}")

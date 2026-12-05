@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "samsung-cli"
+version = "1.0.0"
+description = "Cross-platform CLI for Samsung devices"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = [
+    "rich>=13.0.0"
+]
+
+[project.urls]
+Repository = "https://github.com/PedroCaioTWRP/Samsung-CLI"
+
+[project.scripts]
+samsung = "samsung.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["samsung*"]
