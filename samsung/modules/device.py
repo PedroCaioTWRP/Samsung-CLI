@@ -1,4 +1,5 @@
 import subprocess
+
 from rich.console import Console
 from rich.table import Table
 
@@ -12,47 +13,53 @@ PROPERTIES = {
     "Android Version": "ro.build.version.release",
     "Build ID": "ro.build.id",
     "Security Patch": "ro.build.version.security_patch",
-    "Hardware": "ro.hardware",
-    "Bootloader": "ro.bootloader",
     "Verified Boot": "ro.boot.verifiedbootstate",
     "Bootloader Locked": "ro.boot.flash.locked",
-    "First API Level": "ro.product.first_api_level",
+    "OEM Unlock Supported": "ro.oem_unlock_supported",
 }
 
 
-def adb_command(args):
+def adb(args):
     try:
-        return subprocess.run(
-            ["adb"] + args,
-            capture_output=True,
-            text=True,
-            timeout=15
+        result = subprocess.run(
+            ["adb", *args], capture_output=True, text=True, timeout=15, check=False
         )
+        return result if result.returncode == 0 else None
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return None
 
 
 def main():
-    console.print("\n[bold color(208)]▌ Samsung Device Information[/]\n")
-
-    state = adb_command(["get-state"])
-
-    if state is None or state.returncode != 0:
+    console.print("\n[bold color(208)]▌ Samsung Bootloader Status[/]\n")
+    state = adb(["get-state"])
+    if state is None or state.stdout.strip() != "device":
         console.print("[bold red]✗ No authorized ADB device detected.[/]")
-        console.print("\nConnect the device and authorize USB debugging.")
+        console.print("Connect a device, enable USB debugging, and authorize this computer.")
         return
 
-    table = Table(title="Samsung Device Diagnostics")
+    table = Table(title="Read-only Device Diagnostics")
     table.add_column("Property", style="bold color(208)")
-    table.add_column("Value", style="white")
-
-    for name, prop in PROPERTIES.items():
-        result = adb_command(["shell", "getprop", prop])
-        value = result.stdout.strip() if result and result.returncode == 0 else ""
-        table.add_row(name, value or "Unavailable")
-
+    table.add_column("Value")
+    values = {}
+    for label, prop in PROPERTIES.items():
+        result = adb(["shell", "getprop", prop])
+        value = result.stdout.strip() if result else ""
+        values[label] = value
+        table.add_row(label, value or "Unavailable")
     console.print(table)
-    console.print("\n[dim]Read-only diagnostics.[/]")
+
+    locked = values.get("Bootloader Locked", "")
+    if locked == "1":
+        console.print("\n[yellow]Bootloader status: locked.[/]")
+    elif locked == "0":
+        console.print("\n[green]Bootloader status: unlocked.[/]")
+    else:
+        console.print("\n[dim]Bootloader lock state could not be determined.[/]")
+
+    console.print(
+        "\n[dim]Read-only diagnostics only. This module does not unlock the "
+        "bootloader or change device settings.[/]"
+    )
 
 
 if __name__ == "__main__":

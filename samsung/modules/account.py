@@ -2,66 +2,26 @@ from rich.console import Console
 from rich.panel import Panel
 
 console = Console()
-
-OPTIONS = {
-    "1": (
-        "Samsung Account Information",
-        "https://account.samsung.com/"
-    ),
-    "2": (
-        "Find ID / Recover Account",
-        "https://account.samsung.com/"
-    ),
-    "3": (
-        "Samsung Account Security",
-        "https://account.samsung.com/"
-    ),
-    "4": (
-        "Samsung Support",
-        "https://www.samsung.com/br/support/"
-    ),
-}
+SUPPORT_URL = "https://www.samsung.com/br/support/"
+ACCOUNT_URL = "https://account.samsung.com/"
 
 
 def main():
-    while True:
-        console.print(
-            "\n[bold color(208)]▌ Samsung Account Information[/]\n"
+    console.print("\n[bold color(208)]▌ Samsung Unlock Permission[/]\n")
+    console.print(
+        Panel(
+            "Samsung does not provide a universal public consumer API equivalent "
+            "to Xiaomi's account-based bootloader authorization flow.\n\n"
+            "This option explains availability only. It does not submit an unlock "
+            "request, change account permissions, or collect Samsung credentials.",
+            title="Availability information",
+            border_style="color(208)",
         )
-
-        console.print("  1  Samsung Account Information")
-        console.print("  2  Find ID / Recover Account")
-        console.print("  3  Samsung Account Security")
-        console.print("  4  Samsung Support")
-        console.print("  q  Back to Operations\n")
-
-        choice = console.input(
-            "[bold color(208)]Choice › [/]"
-        ).strip().lower()
-
-        if choice in ("q", "quit", "exit"):
-            return
-
-        if choice not in OPTIONS:
-            console.print("[bold red]✗ Invalid choice.[/]")
-            continue
-
-        title, url = OPTIONS[choice]
-
-        console.print(
-            Panel(
-                f"[bold]{title}[/]\n\n{url}\n\n"
-                "Open this official Samsung page in your browser.",
-                title="Samsung Account",
-                border_style="color(208)"
-            )
-        )
-
-        console.print(
-            "\n[dim]No passwords or account credentials are collected.[/]"
-        )
-
-        console.input("\nPress Enter to continue...")
+    )
+    console.print("\n[bold]Official pages[/]")
+    console.print(f"Samsung Account: {ACCOUNT_URL}")
+    console.print(f"Samsung Support: {SUPPORT_URL}")
+    console.print("\n[dim]For device-specific policy, use Samsung Support for your region.[/]")
 
 
 if __name__ == "__main__":

@@ -1,26 +1,17 @@
-import os
-import platform
 import shutil
-import subprocess
 
-_MARKER = os.path.expanduser("~/.samsung_cli_deps_ok")
-
-def _is_termux():
-    return os.path.exists("/data/data/com.termux")
 
 def ensure_deps():
-    if shutil.which("adb") is None:
-        print("ADB não encontrado.")
-        if _is_termux():
-            print("Instale com: pkg install android-tools")
-        else:
-            print("Instale o Android Platform Tools.")
-        return False
-
     try:
-        import rich
+        import rich  # noqa: F401
     except ImportError:
-        print("Instale Rich com: python -m pip install rich")
+        print("Missing dependency: rich")
+        print("Install it with: python -m pip install 'rich>=13.0.0'")
         return False
 
+    if shutil.which("adb") is None:
+        print("Note: ADB was not found.")
+        print("ADB-only features need Android Platform Tools.")
+        print("Termux: pkg install android-tools")
+        print("Offline firmware archive inspection still works.")
     return True

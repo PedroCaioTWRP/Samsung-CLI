@@ -1,12 +1,12 @@
 # Changelog
 
 ## 1.0.0
-- Initial Samsung CLI release.
 - Added interactive Rich terminal interface.
-- Added Samsung device information module.
-- Added firmware information module.
-- Added device assistant module.
-- Added firmware diagnostics module.
-- Added Samsung account information module.
-- Added Termux installation support.
-- Added ADB dependency verification.
+- Added read-only Samsung bootloader status diagnostics.
+- Added Samsung firmware filename identification and archive inspection.
+- Added ADB Device Assistant for device, battery, storage, and app-list information.
+- Added safe firmware archive inventory with path-safety checks.
+- Added Samsung unlock-permission availability information and official support links.
+- Made ADB optional for offline archive inspection.
+- Fixed the Termux installer and removed recursive installer execution.
+- Added cross-platform installation documentation.
